@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenapa Aku Overthinking Terus? | Rintik Sepi</title>
+  <meta name="description" content="Temukan alasan sebenarnya kenapa pikiranmu tidak pernah berhenti dalam waktu kurang dari 5 menit.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
+
+  <!-- ==========================================
+       LANDING SCREEN
+       ========================================== -->
+  <main id="screen-landing" class="screen active">
+    <nav class="navbar">
+      <div class="logo">Rintik Sepi</div>
+    </nav>
+    <div class="hero">
+      <div class="hero-badge">
+        <span></span> Asesmen Self-Discovery
+      </div>
+      
+      <div class="hero-illustration">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="80" fill="var(--cream-deep)"/>
+          <path d="M70 110C70 110 85 130 100 130C115 130 130 110 130 110" stroke="var(--soft-sage)" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="75" cy="85" r="8" fill="var(--warm-brown)"/>
+          <circle cx="125" cy="85" r="8" fill="var(--warm-brown)"/>
+          <!-- Abstract organic shapes for overthinking -->
+          <path d="M50 40 Q80 20 110 40 T150 30" stroke="var(--beige-mid)" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6" stroke-dasharray="8 8"/>
+          <path d="M30 70 Q50 30 90 50 T160 60" stroke="var(--beige-mid)" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.4" stroke-dasharray="6 6"/>
+        </svg>
+      </div>
+
+      <h1 class="hero-title">Kenapa Aku <br><em>Overthinking</em> Terus?</h1>
+      <p class="hero-subtitle">
+        Banyak orang mengira mereka terlalu banyak berpikir. Padahal sering kali mereka hanya belum memahami apa yang sebenarnya mereka rasakan. Mini assessment ini akan membantumu mengenali pola emosi yang tersembunyi.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-value">5</span>
+          <span class="stat-label">Menit</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value">21</span>
+          <span class="stat-label">Pertanyaan</span>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn-primary">
+        Mulai Sekarang 
+        <svg class="arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </button>
+
+      <div class="disclaimer-landing">
+        <strong>Catatan Penting:</strong> Produk ini bukan alat diagnosis klinis atau pengganti konsultasi psikologis profesional. Hasilnya bersifat edukatif untuk meningkatkan self-awareness.
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       ASSESSMENT SCREEN
+       ========================================== -->
+  <main id="screen-assessment" class="screen">
+    <div class="assessment-header">
+      <div class="progress-meta">
+        <span class="progress-label">Progres</span>
+        <span class="progress-count"><span id="current-q">1</span> / 21</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <div class="question-container" id="question-container">
+      <!-- Question content injected by JS -->
+    </div>
+
+    <div class="question-nav">
+      <div class="question-nav-inner">
+        <button id="btn-prev" class="btn-nav-back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+          Kembali
+        </button>
+        <div class="save-indicator" id="save-indicator">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Tersimpan
+        </div>
+        <button id="btn-next" class="btn-nav-next" disabled>
+          Lanjut
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       LOADING SCREEN
+       ========================================== -->
+  <main id="screen-loading" class="screen">
+    <div class="loading-orb">
+      <div class="orb-ring"></div>
+      <div class="orb-ring"></div>
+      <div class="orb-ring"></div>
+      <div class="orb-center"></div>
+    </div>
+    <div class="loading-message" id="loading-message">
+      Sedang mengenali pola emosimu...
+    </div>
+    <p class="loading-sub">Mohon tunggu sebentar, kami sedang memproses jawabanmu.</p>
+    <div class="loading-bar-track">
+      <div class="loading-bar-fill" id="loading-bar-fill"></div>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       RESULTS SCREEN
+       ========================================== -->
+  <main id="screen-results" class="screen">
+    <div class="results-header">
+      <div class="results-eyebrow">Hasil Analisis Overthinking</div>
+      <h2 class="results-title">Ternyata kamu adalah...</h2>
+      <div class="results-type-name shimmer-text" id="res-type-name">Si Perfeksionis</div>
+      <span class="type-badge" id="res-type-emoji">🎯</span>
+    </div>
+
+    <!-- Type Description -->
+    <div class="results-card">
+      <div class="card-section-label">Tentang Tipemu</div>
+      <h3 class="card-title">Mengenal Polamu</h3>
+      <p class="card-body" id="res-type-desc">Deskripsi singkat tipe overthinking.</p>
+      
+      <div class="quote-block" id="res-type-quote">
+        "Kalimat yang sering muncul di kepala."
+      </div>
+      
+      <div class="strength-risk-grid">
+        <div class="strength-box">
+          <span class="box-label">Sisi Terang</span>
+          <div class="box-content" id="res-type-strength">Kelebihanmu</div>
+        </div>
+        <div class="risk-box">
+          <span class="box-label">Titik Rawan</span>
+          <div class="box-content" id="res-type-risk">Risiko jika dibiarkan</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Cause -->
+    <div class="results-card">
+      <div class="card-section-label">Akar Masalah</div>
+      <h3 class="card-title">Bukan Cuma Pikiran</h3>
+      <p class="card-body" id="res-cause">Penjelasan penyebab utama.</p>
+    </div>
+
+    <!-- Dominant Emotion -->
+    <div class="results-card">
+      <div class="card-section-label">Emosi Terpendam</div>
+      <h3 class="card-title">Yang Sebenarnya Kamu Rasakan</h3>
+      <div class="emotion-tags" id="res-emotion-tags">
+        <!-- Injected tags -->
+      </div>
+      <p class="card-body" style="margin-top: 16px;" id="res-emotion-desc">Penjelasan emosi dominan.</p>
+    </div>
+
+    <!-- Blind Spot -->
+    <div class="results-card">
+      <div class="card-section-label">Blind Spot</div>
+      <h3 class="card-title">Yang Sering Terlewat</h3>
+      <p class="card-body" id="res-blindspot">Bagian yang mungkin belum disadari.</p>
+    </div>
+
+    <!-- Action Steps -->
+    <div class="results-card">
+      <div class="card-section-label">Langkah Pertama</div>
+      <h3 class="card-title">Mulai Dari Sini</h3>
+      <div class="action-steps" id="res-actions">
+        <!-- Injected steps -->
+      </div>
+    </div>
+
+    <!-- Closing Insight -->
+    <div class="insight-block">
+      <div class="insight-icon">🕊️</div>
+      <div class="insight-text" id="res-insight">
+        Overthinking bukan musuhmu. Sering kali ia hanyalah cara pikiranmu meminta perhatian karena ada emosi yang terlalu lama diabaikan.
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <div class="cta-inner">
+        <div class="cta-eyebrow">Perjalanan Selanjutnya</div>
+        <h2 class="cta-title">Kalau ini baru permukaannya...</h2>
+        <p class="cta-subtitle">Bayangkan kalau kamu benar-benar memahami bagaimana emosimu bekerja.</p>
+        <p class="cta-desc">Mini assessment ini hanya menunjukkan pola besarnya. Di dalam program utama, kamu akan mempelajari akar emosimu lebih dalam, memahami kenapa pola itu terbentuk, dan bagaimana mulai melepaskannya secara perlahan tanpa merasa dihakimi.</p>
+        <a href="#" class="btn-cta btn-cta-pulse">
+          Lanjut Kenali Diriku Lebih Dalam
+        </a>
+        <div class="cta-reassurance">Tidak ada yang salah dengan dirimu. Kamu hanya butuh ruang untuk dipahami.</div>
+      </div>
+    </div>
+
+    <button id="btn-retake" class="retake-btn">Ulangi Assessment</button>
+
+    <div class="disclaimer-footer">
+      Assessment ini dirancang dengan prinsip-prinsip psikologi modern untuk refleksi diri, namun bukan merupakan alat ukur klinis yang baku. Jika kamu merasa sangat kewalahan, pertimbangkan untuk berkonsultasi dengan profesional.
+    </div>
+  </main>
+
+  <div class="particles" id="particles"></div>
+
+  <!-- ==========================================
+       JAVASCRIPT LOGIC
+       ========================================== -->
+  <script>
+    // --- Data: Questions ---
+    const questions = [
+      {
+        id: 1,
+        category: "Malam Hari",
+        text: "Saat malam tiba dan keadaan sepi... Apa yang biasanya paling sering terjadi di kepalamu?",
+        sub: "Pilih yang paling sering terjadi akhir-akhir ini.",
+        type: "choice",
+        options: [
+          { text: "Aku memikirkan kembali obrolan atau kesalahanku hari ini.", scores: { selfCriticism: 2, peoplePleasing: 1 } },
+          { text: "Aku memikirkan masalah besok dan hal-hal yang mungkin salah.", scores: { futureWorry: 2, anxietyPattern: 1 } },
+          { text: "Pikiranku melompat dari satu hal ke hal lain tanpa henti.", scores: { anxietyPattern: 2, unprocessedEmotion: 1 } },
+          { text: "Aku justru merasa kosong, kelelahan memikirkan segalanya.", scores: { emotionalSuppression: 2, decisionFatigue: 1 } },
+          { text: "Aku teringat kenangan lama yang masih mengganjal.", scores: { pastExperience: 2, unprocessedEmotion: 1 } }
+        ]
+      },
+      {
+        id: 2,
+        category: "Merespons Orang Lain",
+        text: "Ketika seseorang membalas pesanmu jauh lebih lama dari biasanya...",
+        type: "choice",
+        options: [
+          { text: "Aku langsung berpikir aku mungkin salah bicara.", scores: { fearOfRejection: 2, selfCriticism: 1 } },
+          { text: "Aku mulai membuat berbagai skenario terburuk di kepala.", scores: { anxietyPattern: 2, fearOfFailure: 1 } },
+          { text: "Aku merasa cemas apakah aku tidak penting baginya.", scores: { relationshipInsecurity: 2, loneliness: 1 } },
+          { text: "Aku biasa saja. Mungkin dia memang sedang repot.", scores: { emotionalAwareness: 2 } },
+          { text: "Aku diam-diam kesal, tapi menyimpannya sendiri.", scores: { emotionalSuppression: 2, needForControl: 1 } }
+        ]
+      },
+      {
+        id: 3,
+        category: "Mengambil Keputusan",
+        text: "Aku merasa kehabisan energi mental bahkan untuk keputusan sepele (misal: mau makan di mana).",
+        type: "likert",
+        options: [
+          { text: "Tidak Pernah", scores: {} },
+          { text: "Jarang", scores: { decisionFatigue: 1 } },
+          { text: "Kadang", scores: { decisionFatigue: 2 } },
+          { text: "Sering", scores: { decisionFatigue: 3, needForControl: 1 } },
+          { text: "Hampir Selalu", scores: { decisionFatigue: 4, anxietyPattern: 1 } }
+        ]
+      },
+      {
+        id: 4,
+        category: "Kinerja & Hasil",
+        text: "Kalau aku mengerjakan sesuatu tapi hasilnya tidak 100% sempurna...",
+        type: "choice",
+        options: [
+          { text: "Aku merasa gagal total dan marah pada diri sendiri.", scores: { perfectionism: 3, selfCriticism: 2 } },
+          { text: "Aku gelisah memikirkan penilaian orang lain.", scores: { fearOfFailure: 2, fearOfRejection: 1 } },
+          { text: "Aku memperbaikinya terus-menerus sampai kelelahan.", scores: { perfectionism: 2, needForControl: 2 } },
+          { text: "Aku menerimanya sebagai proses belajar.", scores: { emotionalAwareness: 2 } },
+          { text: "Aku merasa malu dan ingin menyembunyikan hasilnya.", scores: { fearOfFailure: 2, emotionalSuppression: 1 } }
+        ]
+      },
+      {
+        id: 5,
+        category: "Interaksi Sosial",
+        text: "Aku sering menahan diri untuk tidak mengatakan apa yang sebenarnya aku inginkan demi menjaga perasaan orang lain.",
+        type: "likert",
+        options: [
+          { text: "Tidak Pernah", scores: {} },
+          { text: "Jarang", scores: { peoplePleasing: 1 } },
+          { text: "Kadang", scores: { peoplePleasing: 2 } },
+          { text: "Sering", scores: { peoplePleasing: 3, fearOfRejection: 1 } },
+          { text: "Hampir Selalu", scores: { peoplePleasing: 4, emotionalSuppression: 2 } }
+        ]
+      },
+      {
+        id: 6,
+        category: "Memproses Perasaan",
+        text: "Saat aku merasa sangat sedih atau kecewa, aku lebih sering...",
+        type: "choice",
+        options: [
+          { text: "Menyibukkan diri dengan pekerjaan atau HP agar tidak merasakannya.", scores: { emotionalSuppression: 3, unprocessedEmotion: 2 } },
+          { text: "Berpikir keras mencari alasan logis kenapa hal itu terjadi.", scores: { needForControl: 2, anxietyPattern: 1 } },
+          { text: "Menyalahkan diriku sendiri karena membiarkan itu terjadi.", scores: { selfCriticism: 3, pastExperience: 1 } },
+          { text: "Membiarkan diriku merasakannya tanpa menghakimi.", scores: { emotionalAwareness: 3 } },
+          { text: "Menarik diri dan merasa tidak ada yang bisa mengerti.", scores: { loneliness: 2, relationshipInsecurity: 1 } }
+        ]
+      },
+      {
+        id: 7,
+        category: "Tanda Bahaya",
+        text: "Pikiranku sering memutar ulang kejadian memalukan atau kesalahan dari masa lalu, secara tiba-tiba.",
+        type: "likert",
+        options: [
+          { text: "Tidak Pernah", scores: {} },
+          { text: "Jarang", scores: { pastExperience: 1 } },
+          { text: "Kadang", scores: { pastExperience: 2 } },
+          { text: "Sering", scores: { pastExperience: 3, selfCriticism: 1 } },
+          { text: "Hampir Selalu", scores: { pastExperience: 4, unprocessedEmotion: 2 } }
+        ]
+      },
+      {
+        id: 8,
+        category: "Kontrol Lingkungan",
+        text: "Aku mudah cemas saat rencana berubah mendadak atau sesuatu berjalan di luar kendaliku.",
+        type: "likert",
+        options: [
+          { text: "Tidak Pernah", scores: {} },
+          { text: "Jarang", scores: { needForControl: 1 } },
+          { text: "Kadang", scores: { needForControl: 2 } },
+          { text: "Sering", scores: { needForControl: 3, anxietyPattern: 1 } },
+          { text: "Hampir Selalu", scores: { needForControl: 4, fearOfFailure: 1 } }
+        ]
+      },
+      {
+        id: 9,
+        category: "Keterikatan Emosional",
+        text: "Dalam hubungan dekat (teman/pasangan), aku sering khawatir mereka pada akhirnya akan bosan atau pergi.",
+        type: "likert",
+        options: [
+          { text: "Tidak Pernah", scores: {} },
+          { text: "Jarang", scores: { relationshipInsecurity: 1 } },
+          { text: "Kadang", scores: { relationshipInsecurity: 2 } },
+          { text: "Sering", scores: { relationshipInsecurity: 3, fearOfRejection: 1 } },
+          { text: "Hampir Selalu", scores: { relationshipInsecurity: 4, loneliness: 2 } }
+        ]
+      },
+      {
+        id: 10,
+        category: "Validasi Diri",
+        text: "Aku baru merasa 'cukup berharga' kalau aku produktif atau mencapai sesuatu hari itu.",
+        type: "likert",
+        options: [
+          { text: "Tidak Pernah", scores: {} },
+          { text: "Jarang", scores: { perfectionism: 1 } },
+          { text: "Kadang", scores: { perfectionism: 2 } },
+          { text: "Sering", scores: { perfectionism: 3, selfCriticism: 1 } },
+          { text: "Hampir Selalu", scores: { perfectionism: 4, fearOfFailure: 2 } }
+        ]
+      },
+      {
+        id: 11,
+        category: "Bayangan Masa Depan",
+        text: "Ketika memikirkan satu bulan ke depan, hal apa yang dominan di pikiranmu?",
+        type: "choice",
+        options: [
+          { text: "Takut tidak bisa memenuhi ekspektasi orang lain.", scores: { peoplePleasing: 2, fearOfFailure: 1 } },
+          { text: "Khawatir akan ada hal buruk yang tiba-tiba terjadi.", scores: { futureWorry: 3, anxietyPattern: 2 } },
+          { text: "Aku hanya ingin semuanya berjalan sempurna tanpa celah.", scores: { perfectionism: 2, needForControl: 2 } },
+          { text: "Merasa kesepian meski ada di tengah keramaian.", scores: { loneliness: 3, relationshipInsecurity: 1 } },
+          { text: "Berharap bisa istirahat dari pikiranku sendiri.", scores: { decisionFatigue: 2, emotionalSuppression: 1 } }
+        ]
+      },
+      {
+        id: 12,
+        category: "Respons Terhadap Konflik",
+        text: "Saat terjadi konflik kecil dengan teman...",
+        type: "choice",
+        options: [
+          { text: "Aku langsung mengalah dan minta maaf agar masalah cepat selesai.", scores: { peoplePleasing: 3, emotionalSuppression: 1 } },
+          { text: "Aku memikirkan ulang percakapan itu berkali-kali untuk mencari siapa yang salah.", scores: { needForControl: 2, anxietyPattern: 1 } },
+          { text: "Aku merasa sangat bersalah dan menganggap diriku sumber masalah.", scores: { selfCriticism: 3, fearOfRejection: 1 } },
+          { text: "Aku menjaga jarak untuk melindungi diri agar tidak tersakiti.", scores: { relationshipInsecurity: 2, pastExperience: 1 } },
+          { text: "Aku mengomunikasikan batasanku dengan tenang.", scores: { emotionalAwareness: 3 } }
+        ]
+      },
+      {
+        id: 13,
+        category: "Beban Perasaan",
+        text: "Sering kali aku merasa ada sesuatu yang mengganjal di dada (berat/sesak), tapi aku tidak tahu itu emosi apa.",
+        type: "likert",
+        options: [
+          { text: "Tidak Pernah", scores: {} },
+          { text: "Jarang", scores: { unprocessedEmotion: 1 } },
+          { text: "Kadang", scores: { unprocessedEmotion: 2 } },
+          { text: "Sering", scores: { unprocessedEmotion: 3, anxietyPattern: 1 } },
+          { text: "Hampir Selalu", scores: { unprocessedEmotion: 4, emotionalSuppression: 2 } }
+        ]
+      },
+      {
+        id: 14,
+        category: "Ruang Pribadi",
+        text: "Aku merasa sulit menjadi diriku sendiri karena sibuk memastikan semua orang di sekitarku merasa nyaman.",
+        type: "likert",
+        options: [
+          { text: "Tidak Pernah", scores: {} },
+          { text: "Jarang", scores: { peoplePleasing: 1 } },
+          { text: "Kadang", scores: { peoplePleasing: 2 } },
+          { text: "Sering", scores: { peoplePleasing: 3, fearOfRejection: 1 } },
+          { text: "Hampir Selalu", scores: { peoplePleasing: 4, loneliness: 1 } }
+        ]
+      },
+      {
+        id: 15,
+        category: "Dialog Internal",
+        text: "Kata-kata apa yang paling sering kamu ucapkan ke dirimu sendiri di dalam hati?",
+        type: "choice",
+        options: [
+          { text: "'Seharusnya aku bisa melakukan ini lebih baik.'", scores: { perfectionism: 2, selfCriticism: 2 } },
+          { text: "'Bagaimana kalau nanti gagal? Bagaimana kalau berantakan?'", scores: { futureWorry: 2, fearOfFailure: 2 } },
+          { text: "'Jangan bikin mereka kecewa/marah.'", scores: { peoplePleasing: 2, fearOfRejection: 1 } },
+          { text: "'Pada akhirnya, aku harus menghadapi semuanya sendirian.'", scores: { loneliness: 2, relationshipInsecurity: 1 } },
+          { text: "'Aku tidak boleh terlihat lemah, tahan saja.'", scores: { emotionalSuppression: 2, needForControl: 1 } }
+        ]
+      },
+      {
+        id: 16,
+        category: "Takut Menyesal",
+        text: "Aku menghabiskan waktu sangat lama mencari informasi sebelum memutuskan sesuatu, karena aku sangat takut salah pilih.",
+        type: "likert",
+        options: [
+          { text: "Tidak Pernah", scores: {} },
+          { text: "Jarang", scores: { decisionFatigue: 1 } },
+          { text: "Kadang", scores: { decisionFatigue: 2, needForControl: 1 } },
+          { text: "Sering", scores: { decisionFatigue: 3, fearOfFailure: 2 } },
+          { text: "Hampir Selalu", scores: { decisionFatigue: 4, perfectionism: 1 } }
+        ]
+      },
+      {
+        id: 17,
+        category: "Menghadapi Penolakan",
+        text: "Mendengar kritik (bahkan yang membangun) langsung membuatku merasa seperti aku adalah orang yang tidak berharga.",
+        type: "likert",
+        options: [
+          { text: "Tidak Pernah", scores: {} },
+          { text: "Jarang", scores: { selfCriticism: 1 } },
+          { text: "Kadang", scores: { selfCriticism: 2 } },
+          { text: "Sering", scores: { selfCriticism: 3, fearOfRejection: 2 } },
+          { text: "Hampir Selalu", scores: { selfCriticism: 4, fearOfFailure: 2 } }
+        ]
+      },
+      {
+        id: 18,
+        category: "Ritme Kehidupan",
+        text: "Kalau aku sedang tidak ngapa-ngapain (bersantai murni tanpa distraksi), aku malah merasa bersalah atau cemas.",
+        type: "likert",
+        options: [
+          { text: "Tidak Pernah", scores: {} },
+          { text: "Jarang", scores: { perfectionism: 1 } },
+          { text: "Kadang", scores: { perfectionism: 2, anxietyPattern: 1 } },
+          { text: "Sering", scores: { perfectionism: 3, emotionalSuppression: 1 } },
+          { text: "Hampir Selalu", scores: { perfectionism: 4, unprocessedEmotion: 2 } }
+        ]
+      },
+      {
+        id: 19,
+        category: "Jejak Emosi",
+        text: "Sering kali aku baru sadar bahwa aku sedang marah atau sedih *setelah* berhari-hari berlalu.",
+        type: "likert",
+        options: [
+          { text: "Tidak Pernah", scores: { emotionalAwareness: 2 } },
+          { text: "Jarang", scores: { unprocessedEmotion: 1 } },
+          { text: "Kadang", scores: { unprocessedEmotion: 2 } },
+          { text: "Sering", scores: { unprocessedEmotion: 3, emotionalSuppression: 2 } },
+          { text: "Hampir Selalu", scores: { unprocessedEmotion: 4, emotionalSuppression: 3 } }
+        ]
+      },
+      {
+        id: 20,
+        category: "Gembok Perasaan",
+        text: "Aku punya kecenderungan menjauh saat seseorang mulai terlalu dekat, karena takut pada akhirnya akan terluka lagi.",
+        type: "likert",
+        options: [
+          { text: "Tidak Pernah", scores: {} },
+          { text: "Jarang", scores: { relationshipInsecurity: 1 } },
+          { text: "Kadang", scores: { relationshipInsecurity: 2 } },
+          { text: "Sering", scores: { relationshipInsecurity: 3, pastExperience: 2 } },
+          { text: "Hampir Selalu", scores: { relationshipInsecurity: 4, loneliness: 2 } }
+        ]
+      },
+      {
+        id: 21,
+        category: "Introspeksi Terakhir",
+        text: "Jika jujur pada dirimu sendiri saat ini... perasaan apa yang paling mendominasi harimu?",
+        type: "choice",
+        options: [
+          { text: "Rasa cemas dan takut akan hal yang belum terjadi.", scores: { anxietyPattern: 3, futureWorry: 2 } },
+          { text: "Lelah berpura-pura semuanya baik-baik saja.", scores: { peoplePleasing: 2, emotionalSuppression: 3 } },
+          { text: "Rasa tidak cukup, sekeras apapun aku berusaha.", scores: { selfCriticism: 3, perfectionism: 2 } },
+          { text: "Kesepian, merasa tidak ada yang benar-benar paham.", scores: { loneliness: 3, relationshipInsecurity: 1 } },
+          { text: "Perasaan hampa, seolah emosiku sudah mati rasa.", scores: { unprocessedEmotion: 3, emotionalSuppression: 2 } }
+        ]
+      }
+    ];
+
+    // --- Data: Types ---
+    const archetypes = [
+      {
+        id: "people_pleaser",
+        name: "Si Penyelamat Semua Orang",
+        emoji: "🛡️",
+        criteria: ["peoplePleasing", "fearOfRejection"],
+        desc: "Kamu menghabiskan banyak energimu untuk memikirkan perasaan dan kebutuhan orang lain. Overthinking-mu sering kali berpusat pada pertanyaan: 'Apakah dia marah padaku?' atau 'Apakah aku salah bicara?'.",
+        quote: "Mungkin selama ini kamu terlalu sibuk memahami semua orang, sampai lupa memahami dirimu sendiri.",
+        strength: "Kamu punya empati yang sangat tinggi dan peka terhadap lingkunganmu. Orang merasa aman di dekatmu.",
+        risk: "Kamu perlahan-lahan kehilangan suaramu sendiri, dan ujungnya adalah rasa lelah (burnout) serta merasa kesepian di keramaian.",
+        cause: "Kamu bukan terlalu banyak berpikir. Kamu hanya terlalu sering memprioritaskan rasa aman orang lain dibandingkan kenyamananmu sendiri, karena di masa lalu, penolakan terasa sangat menyakitkan.",
+        emotions: ["Takut Ditolak", "Lelah Batin"],
+        emotionDesc: "Ketakutan yang mendalam bahwa jika kamu berkata 'tidak' atau menjadi dirimu yang sebenarnya, orang-orang perlahan akan pergi meninggalkanmu.",
+        blindspot: "Selama ini kamu mengira kamu harus menjadi baik agar dicintai. Padahal, kamu layak mendapatkan ruang untuk dirimu sendiri tanpa syarat.",
+        actions: [
+          "Mulai berlatih jeda sebelum mengiyakan sesuatu (katakan: 'Biar aku cek jadwal dulu ya').",
+          "Sadari bahwa kekecewaan orang lain bukanlah tanggung jawabmu 100%.",
+          "Mulai mengomunikasikan batasan kecil kepada orang yang kamu rasa aman."
+        ]
+      },
+      {
+        id: "perfectionist",
+        name: "Si Perfeksionis yang Lelah",
+        emoji: "🎯",
+        criteria: ["perfectionism", "fearOfFailure"],
+        desc: "Pikiranmu selalu berlari mencari celah dan kesalahan, baik pada pekerjaan maupun pada dirimu sendiri. Kamu terjebak dalam standar mustahil yang kamu buat sendiri.",
+        quote: "Bukan kegagalan yang paling kamu takuti, melainkan perasaan bahwa kamu tidak cukup berharga jika tidak sempurna.",
+        strength: "Kamu memiliki standar kualitas yang luar biasa, teliti, dan bisa diandalkan untuk menyelesaikan hal sulit.",
+        risk: "Kelumpuhan analisis (analysis paralysis). Kamu terus berpikir tanpa berani mulai, hingga kehabisan waktu dan energi.",
+        cause: "Kamu bukan terlalu banyak berpikir soal teknis pekerjaan. Kamu menggunakan overthinking sebagai tameng untuk melindungi diri dari rasa malu akibat kegagalan.",
+        emotions: ["Takut Gagal", "Malu", "Cemas"],
+        emotionDesc: "Perasaan takut dinilai kurang atau tidak kompeten, yang akhirnya diatasi dengan usaha mengontrol setiap detail terkecil.",
+        blindspot: "Kamu mengira kritik diri akan membuatmu lebih maju, padahal itu justru merampas kedamaian dan potensimu untuk berkembang secara organik.",
+        actions: [
+          "Latih prinsip 'Selesai lebih baik daripada Sempurna' (Done is better than perfect).",
+          "Pisahkan antara harga dirimu dengan hasil pekerjaanmu.",
+          "Rayakan kemajuan kecil, bukan hanya hasil akhir."
+        ]
+      },
+      {
+        id: "fortune_teller",
+        name: "Si Penebak Masa Depan",
+        emoji: "🔮",
+        criteria: ["futureWorry", "anxietyPattern"],
+        desc: "Kamu selalu bersiap untuk skenario terburuk. Punya 'Plan A sampai Plan Z'. Pikiranmu jarang berada di masa kini karena terlalu sibuk memprediksi masalah besok.",
+        quote: "Pikiranmu bekerja overtime mencari solusi untuk masalah yang bahkan belum tentu terjadi.",
+        strength: "Kamu perencana yang hebat, sangat siap menghadapi krisis, dan pandai mengantisipasi risiko.",
+        risk: "Kelelahan mental yang kronis, dan kehilangan momen bahagia di masa kini karena pikiran selalu berada di hari esok.",
+        cause: "Kamu bukan hanya overthinking. Kamu mencoba mengontrol hal yang tidak bisa dikontrol melalui pikiran, karena ketidaktahuan akan masa depan membuatmu merasa terancam.",
+        emotions: ["Cemas", "Kewalahan"],
+        emotionDesc: "Rasa gelisah yang terus membayangi, seolah jika kamu lengah sedikit saja, bencana akan datang.",
+        blindspot: "Kamu mengira cemas adalah caramu melindungi diri. Padahal, kekhawatiran tidak mencegah hal buruk terjadi, ia hanya merampas kebahagiaan hari ini.",
+        actions: [
+          "Sadari saat pikiranmu terbang ke depan, dan tarik kembali dengan teknik grounding (fokus pada napas/5 hal di sekitarmu).",
+          "Tanyakan: 'Apakah masalah ini sedang terjadi sekarang, atau baru di kepalaku?'",
+          "Mulai percaya pada kemampuanmu mengatasi masalah *saat* masalah itu benar-benar datang."
+        ]
+      },
+      {
+        id: "emotional_suppressor",
+        name: "Si Penyimpan Emosi",
+        emoji: "🔒",
+        criteria: ["emotionalSuppression", "unprocessedEmotion"],
+        desc: "Kamu ahli dalam menekan perasaan. Saat ada masalah, kamu melarikan diri ke logika atau kesibukan. Tapi malam hari, emosi itu kembali dalam wujud pikiran yang berisik.",
+        quote: "Overthinking-mu adalah suara dari emosi-emosi yang tidak pernah kamu izinkan untuk dirasakan.",
+        strength: "Kamu terlihat sangat tenang, logis, dan kuat di mata orang lain saat menghadapi situasi krisis.",
+        risk: "Mati rasa secara emosional (numbness), meledak tiba-tiba karena hal sepele, atau tubuh yang jatuh sakit karena beban stres terpendam.",
+        cause: "Kamu bukan sekadar pemikir logis. Kamu menggunakan logika untuk lari dari perasaan yang terlalu menyakitkan atau tidak nyaman untuk dihadapi.",
+        emotions: ["Kosong", "Marah yang dipendam"],
+        emotionDesc: "Tumpukan perasaan dari masa lalu yang tidak pernah diproses, menciptakan kekosongan dan kebingungan di dalam dada.",
+        blindspot: "Kamu mengira mengabaikan perasaan berarti kamu kuat. Padahal, emosi yang ditekan tidak akan hilang, ia hanya akan berubah menjadi kecemasan.",
+        actions: [
+          "Mulai sediakan 5 menit sehari tanpa distraksi HP untuk sekadar merasakan apa yang ada di tubuh.",
+          "Gunakan jurnal untuk menumpahkan pikiran tanpa perlu mencari solusinya.",
+          "Belajar mengenali nama-nama emosi, lebih dari sekadar 'aku gak papa'."
+        ]
+      },
+      {
+        id: "inner_critic",
+        name: "Si Pengkritik Diri",
+        emoji: "⚔️",
+        criteria: ["selfCriticism", "decisionFatigue"],
+        desc: "Musuh terbesarmu ada di kepalamu sendiri. Kamu tidak pernah memaafkan kesalahan kecilmu dan selalu memutar ulang apa yang seharusnya kamu lakukan lebih baik.",
+        quote: "Kamu bisa memaafkan kesalahan orang lain, tapi kamu sangat kejam pada kesalahanmu sendiri.",
+        strength: "Kamu punya keinginan kuat untuk menjadi lebih baik dan selalu mengevaluasi diri demi pertumbuhan pribadi.",
+        risk: "Rasa rendah diri yang mendalam, kelelahan mental harian, dan ketidakmampuan untuk menikmati pencapaian sendiri.",
+        cause: "Pikiranmu yang tak henti mengkritik adalah mekanisme pertahanan. Kamu menghukum dirimu lebih dulu agar tidak terluka jika orang lain menghukum atau menilaimu.",
+        emotions: ["Malu", "Bersalah"],
+        emotionDesc: "Perasaan konstan bahwa dirimu cacat atau kurang, memicu dorongan keras untuk selalu memperbaiki diri.",
+        blindspot: "Kamu mengira bersikap keras pada diri sendiri akan membuatmu sukses. Padahal, welas asih (self-compassion) adalah bahan bakar yang jauh lebih bertahan lama.",
+        actions: [
+          "Bicaralah pada dirimu sendiri layaknya kamu berbicara pada sahabat yang sedang kesulitan.",
+          "Maafkan dirimu untuk hal-hal yang dulu belum kamu ketahui cara menghadapinya.",
+          "Tulis tiga hal yang kamu apresiasi dari dirimu setiap malam."
+        ]
+      },
+      {
+        id: "trust_guarded",
+        name: "Si Sulit Percaya",
+        emoji: "🏰",
+        criteria: ["relationshipInsecurity", "loneliness", "pastExperience"],
+        desc: "Overthinking-mu paling aktif saat berhubungan dengan orang lain. Kamu menganalisis setiap kata, nada bicara, atau waktu balas chat, untuk mencari tanda bahaya.",
+        quote: "Membangun tembok itu memang melindungimu dari rasa sakit, tapi ia juga menghalangimu dari cinta yang kamu butuhkan.",
+        strength: "Kamu sangat jeli mengamati niat orang lain, mandiri, dan sangat protektif terhadap orang yang benar-benar berhasil menembus tembokmu.",
+        risk: "Kesepian yang kronis. Merasa terisolasi meski punya banyak teman, karena tidak ada yang benar-benar mengenal aslimu.",
+        cause: "Pikiranmu terus berjaga-jaga mencari ancaman (hypervigilance) karena luka masa lalu belum benar-benar sembuh. Kamu mengira semua orang pada akhirnya akan mengecewakan.",
+        emotions: ["Tidak Aman", "Kesepian yang mendalam"],
+        emotionDesc: "Kerinduan untuk terhubung dengan orang lain secara intim, yang bertarung hebat dengan ketakutan untuk dilukai kembali.",
+        blindspot: "Kamu mengira masalahnya ada pada orang lain yang tidak bisa dipercaya. Padahal, bagian dirimu yang terluka sedang meminta diyakinkan bahwa sekarang kamu aman.",
+        actions: [
+          "Pahami bahwa pikiran yang mencurigai orang lain sering kali hanyalah proyeksi ketakutan masa lalu.",
+          "Coba buka sedikit kerentanan (vulnerability) pada satu orang yang paling kamu percaya.",
+          "Berhenti mencari bukti bahwa orang akan meninggalkanmu."
+        ]
+      },
+      {
+        id: "general_overthinker",
+        name: "Pemikir Sangat Kompleks",
+        emoji: "🧩",
+        criteria: [], // Default fallback
+        desc: "Pikiranmu bercabang ke berbagai arah. Dari memikirkan masalah pribadi, pekerjaan, interaksi, hingga makna hidup. Semua terasa sama penting dan mendesaknya.",
+        quote: "Pikiranmu adalah ruangan yang penuh barang, tanpa ada satupun laci untuk merapikannya.",
+        strength: "Kamu mampu melihat berbagai sudut pandang (multidimensional), sangat kreatif, dan analitis.",
+        risk: "Kelelahan kognitif ekstrem yang membuatmu sulit mengambil keputusan paling sederhana sekalipun.",
+        cause: "Sistem sarafmu terus-menerus dalam status 'siaga penuh'. Kamu tidak memberi jeda bagi otakmu untuk memproses satu per satu.",
+        emotions: ["Kewalahan", "Kelelahan mental"],
+        emotionDesc: "Perasaan penuh sesak di kepala karena terlalu banyak tab browser yang terbuka secara bersamaan di benakmu.",
+        blindspot: "Kamu mengira memikirkan segalanya akan mengurai masalah. Padahal overthinking menciptakan masalah baru yang sebenarnya tidak ada.",
+        actions: [
+          "Lakukan 'Brain Dump': tulis semua yang ada di kepalamu di kertas kosong tanpa filter.",
+          "Kurangi asupan informasi (social media) saat kepala mulai terasa penuh.",
+          "Fokus hanya pada apa yang bisa kamu lakukan hari ini."
+        ]
+      }
+    ];
+
+    // --- State Management ---
+    let currentQ = 0;
+    let scores = {
+      peoplePleasing: 0, fearOfRejection: 0,
+      perfectionism: 0, fearOfFailure: 0,
+      futureWorry: 0, anxietyPattern: 0,
+      emotionalSuppression: 0, unprocessedEmotion: 0,
+      selfCriticism: 0, decisionFatigue: 0,
+      relationshipInsecurity: 0, loneliness: 0,
+      pastExperience: 0, needForControl: 0,
+      emotionalAwareness: 0
+    };
+    
+    const DOM = {
+      themeToggle: document.getElementById('theme-toggle'),
+      screens: document.querySelectorAll('.screen'),
+      btnStart: document.getElementById('btn-start'),
+      btnPrev: document.getElementById('btn-prev'),
+      btnNext: document.getElementById('btn-next'),
+      btnRetake: document.getElementById('btn-retake'),
+      qContainer: document.getElementById('question-container'),
+      currentQLabel: document.getElementById('current-q'),
+      progressBar: document.getElementById('progress-bar'),
+      saveIndicator: document.getElementById('save-indicator'),
+      particles: document.getElementById('particles')
+    };
+
+    // --- Initialization & Theme ---
+    function init() {
+      // Setup Theme
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.body.setAttribute('data-theme', savedTheme);
+      updateThemeIcon(savedTheme);
+
+      DOM.themeToggle.addEventListener('click', () => {
+        const curr = document.body.getAttribute('data-theme');
+        const next = curr === 'dark' ? 'light' : 'dark';
+        document.body.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateThemeIcon(next);
+      });
+
+      // Load saved state
+      const savedState = localStorage.getItem('rintikState');
+      if (savedState) {
+        const state = JSON.parse(savedState);
+        currentQ = state.currentQ;
+        scores = state.scores;
+        // Option to resume could be added, but for simple UX we just start fresh or resume if not finished.
+      }
+
+      // Start Event
+      DOM.btnStart.addEventListener('click', () => {
+        currentQ = 0;
+        resetScores();
+        showScreen('screen-assessment');
+        renderQuestion();
+        generateParticles(10);
+      });
+
+      // Nav Events
+      DOM.btnPrev.addEventListener('click', () => {
+        if (currentQ > 0) {
+          currentQ--;
+          renderQuestion();
+        }
+      });
+
+      DOM.btnNext.addEventListener('click', () => {
+        saveCurrentAnswer();
+        
+        if (currentQ < questions.length - 1) {
+          currentQ++;
+          renderQuestion();
+          showSaveIndicator();
+        } else {
+          finishAssessment();
+        }
+      });
+
+      DOM.btnRetake.addEventListener('click', () => {
+        currentQ = 0;
+        resetScores();
+        showScreen('screen-landing');
+      });
+    }
+
+    function updateThemeIcon(theme) {
+      DOM.themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    function showScreen(id) {
+      DOM.screens.forEach(s => {
+        s.classList.remove('active');
+        s.style.display = 'none';
+      });
+      const active = document.getElementById(id);
+      active.style.display = id === 'screen-loading' ? 'flex' : 'block';
+      setTimeout(() => active.classList.add('active'), 10);
+      window.scrollTo(0, 0);
+    }
+
+    // --- Assessment Logic ---
+    function resetScores() {
+      for (let key in scores) scores[key] = 0;
+      localStorage.removeItem('rintikState');
+      localStorage.removeItem('rintikAnswers');
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQ];
+      DOM.currentQLabel.textContent = currentQ + 1;
+      
+      const progress = ((currentQ) / questions.length) * 100;
+      DOM.progressBar.style.width = progress + '%';
+
+      DOM.btnPrev.disabled = currentQ === 0;
+      DOM.btnNext.disabled = true; // Wait for answer
+      DOM.btnNext.innerHTML = currentQ === questions.length - 1 
+        ? 'Selesai Analisis <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"></path></svg>'
+        : 'Lanjut <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"></path></svg>';
+
+      let html = `
+        <div class="question-wrapper">
+          <span class="question-category">${q.category}</span>
+          <h2 class="question-text">${q.text}</h2>
+          ${q.sub ? `<p class="question-sub">${q.sub}</p>` : ''}
+          
+          <div class="${q.type === 'likert' ? 'likert-options' : 'choice-options'}">
+            ${q.options.map((opt, i) => `
+              <div class="${q.type === 'likert' ? 'likert-option' : 'choice-option'}" data-index="${i}">
+                <div class="${q.type === 'likert' ? 'likert-dot' : 'choice-marker'}">
+                  ${q.type === 'choice' ? String.fromCharCode(65 + i) : ''}
+                </div>
+                <span class="${q.type === 'likert' ? 'likert-label' : 'choice-label'}">${opt.text}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      DOM.qContainer.innerHTML = html;
+
+      // Restore previous answer if any
+      const savedAnswers = JSON.parse(localStorage.getItem('rintikAnswers')) || {};
+      if (savedAnswers[currentQ] !== undefined) {
+        selectOption(savedAnswers[currentQ]);
+      }
+
+      // Attach events
+      const opts = DOM.qContainer.querySelectorAll('.likert-option, .choice-option');
+      opts.forEach(opt => {
+        opt.addEventListener('click', () => {
+          selectOption(parseInt(opt.getAttribute('data-index')));
+        });
+      });
+    }
+
+    let currentSelectedOption = null;
+    function selectOption(index) {
+      const opts = DOM.qContainer.querySelectorAll('.likert-option, .choice-option');
+      opts.forEach(o => o.classList.remove('selected'));
+      opts[index].classList.add('selected');
+      currentSelectedOption = index;
+      DOM.btnNext.disabled = false;
+    }
+
+    function saveCurrentAnswer() {
+      if (currentSelectedOption === null) return;
+      
+      // We don't accumulate immediately to allow backwards navigation easily.
+      // Instead, we just save the index choice in localStorage.
+      const savedAnswers = JSON.parse(localStorage.getItem('rintikAnswers')) || {};
+      savedAnswers[currentQ] = currentSelectedOption;
+      localStorage.setItem('rintikAnswers', JSON.stringify(savedAnswers));
+      
+      localStorage.setItem('rintikState', JSON.stringify({ currentQ, scores }));
+      currentSelectedOption = null;
+    }
+
+    function showSaveIndicator() {
+      DOM.saveIndicator.classList.add('visible');
+      setTimeout(() => DOM.saveIndicator.classList.remove('visible'), 2000);
+    }
+
+    // --- Processing & Loading ---
+    function finishAssessment() {
+      showScreen('screen-loading');
+      
+      // Calculate scores based on all saved answers
+      resetScores();
+      const savedAnswers = JSON.parse(localStorage.getItem('rintikAnswers')) || {};
+      
+      for (let i = 0; i < questions.length; i++) {
+        const choiceIdx = savedAnswers[i];
+        if (choiceIdx !== undefined) {
+          const optScores = questions[i].options[choiceIdx].scores;
+          for (let s in optScores) {
+            scores[s] += optScores[s];
+          }
+        }
+      }
+
+      // Loading Animation
+      const msgs = [
+        "Sedang mengenali pola emosimu...",
+        "Menghubungkan benang merah dari jawabanmu...",
+        "Menemukan akar overthinking-mu..."
+      ];
+      let msgIdx = 0;
+      const msgEl = document.getElementById('loading-message');
+      const barFill = document.getElementById('loading-bar-fill');
+      
+      const msgInterval = setInterval(() => {
+        msgIdx = (msgIdx + 1) % msgs.length;
+        msgEl.style.opacity = 0;
+        setTimeout(() => {
+          msgEl.textContent = msgs[msgIdx];
+          msgEl.style.opacity = 1;
+        }, 400);
+      }, 2000);
+
+      barFill.style.width = '100%';
+      barFill.style.transition = 'width 6s linear';
+
+      setTimeout(() => {
+        clearInterval(msgInterval);
+        displayResults();
+      }, 6000);
+    }
+
+    // --- Results Calculation ---
+    function getResultArchetype() {
+      // Find top scores
+      let sortedKeys = Object.keys(scores).sort((a, b) => scores[b] - scores[a]);
+      
+      // Try to match criteria
+      for (let type of archetypes) {
+        if (type.id === 'general_overthinker') continue;
+        
+        let matchCount = 0;
+        for (let crit of type.criteria) {
+          // If criteria is in top 4 dimensions
+          if (sortedKeys.slice(0,4).includes(crit)) {
+            matchCount++;
+          }
+        }
+        
+        // If it matches its core criteria
+        if (matchCount >= type.criteria.length) {
+          return type;
+        }
+      }
+      
+      // Fallback
+      return archetypes[archetypes.length - 1]; 
+    }
+
+    function displayResults() {
+      const result = getResultArchetype();
+      
+      document.getElementById('res-type-name').textContent = result.name;
+      document.getElementById('res-type-emoji').textContent = result.emoji;
+      document.getElementById('res-type-desc').textContent = result.desc;
+      document.getElementById('res-type-quote').innerHTML = `"${result.quote}"`;
+      document.getElementById('res-type-strength').textContent = result.strength;
+      document.getElementById('res-type-risk').textContent = result.risk;
+      document.getElementById('res-cause').textContent = result.cause;
+      document.getElementById('res-emotion-desc').textContent = result.emotionDesc;
+      document.getElementById('res-blindspot').textContent = result.blindspot;
+      
+      // Tags
+      const tagsHtml = result.emotions.map((e, i) => 
+        `<span class="emotion-tag ${i===0?'primary':''}">${e}</span>`
+      ).join('');
+      document.getElementById('res-emotion-tags').innerHTML = tagsHtml;
+
+      // Actions
+      const actsHtml = result.actions.map((act, i) => `
+        <div class="action-step">
+          <div class="step-number">${i+1}</div>
+          <div class="step-content">
+            <div class="step-title">Tindakan Ringan</div>
+            <div class="step-desc">${act}</div>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('res-actions').innerHTML = actsHtml;
+
+      showScreen('screen-results');
+      
+      // Trigger dimension bars if any (omitted detailed dimension chart for brevity to focus on narrative)
+      generateParticles(15);
+    }
+
+    // --- Effects ---
+    function generateParticles(count) {
+      DOM.particles.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 60 + 20;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+        p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        p.style.animationDelay = (Math.random() * 5) + 's';
+        DOM.particles.appendChild(p);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
