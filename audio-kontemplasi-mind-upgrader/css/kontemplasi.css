@@ -1,0 +1,530 @@
+/* ============================================================
+   kontemplasi.css
+   Ruang Hening by Rintik Sepi — Halaman Kontemplasi
+   
+   HANYA berisi style yang UNIK untuk halaman ini.
+   Semua token (warna, radius, font, dsb.) diambil dari
+   kenapa-aku-overthinking-terus/style.css (design system utama).
+   
+   Tidak ada duplikasi. Tidak ada override yang tidak perlu.
+   ============================================================ */
+
+/* ── User Select Protection ── */
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+/* Izinkan seleksi di elemen teks refleksi (untuk aksesibilitas) */
+.live-reflection-text,
+.card-body p {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+}
+
+/* ── Navbar Extension ── */
+.kontemplasi-navbar {
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  max-width: 100%;
+}
+
+.navbar-page-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Header ── */
+.kontemplasi-header {
+  padding: 48px 0 8px;
+  text-align: center;
+}
+
+.kontemplasi-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+/* ── Fade-in-up Animations ── */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.7s var(--ease-smooth) forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Card margin override for page layout ── */
+#kontemplasi-main .results-card {
+  margin-bottom: 20px;
+}
+
+/* ── Card body paragraphs ── */
+.card-body p {
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.card-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Player Cover ── */
+.player-cover {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: var(--cream-deep);
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+}
+
+.player-cover-visual {
+  flex-shrink: 0;
+  width: 80px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  transition: background 0.3s var(--ease-smooth);
+}
+
+.player-cover-visual.audio-active {
+  background: rgba(122, 144, 112, 0.12);
+  border-color: var(--soft-sage);
+}
+
+.player-cover-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.player-track-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.player-track-artist {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* ── Soundwave SVG ── */
+.soundwave-svg {
+  width: 64px;
+  height: 40px;
+}
+
+.wave-bar {
+  fill: var(--soft-sage);
+  opacity: 0.5;
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: opacity 0.3s;
+}
+
+/* Animasi soundwave saat playing */
+.soundwave-svg.playing .wave-bar {
+  opacity: 1;
+  animation: soundwavePulse 1.2s ease-in-out infinite;
+}
+
+.soundwave-svg.playing .wave-bar:nth-child(1)  { animation-delay: 0s;    }
+.soundwave-svg.playing .wave-bar:nth-child(2)  { animation-delay: 0.1s;  }
+.soundwave-svg.playing .wave-bar:nth-child(3)  { animation-delay: 0.2s;  }
+.soundwave-svg.playing .wave-bar:nth-child(4)  { animation-delay: 0.3s;  }
+.soundwave-svg.playing .wave-bar:nth-child(5)  { animation-delay: 0.15s; }
+.soundwave-svg.playing .wave-bar:nth-child(6)  { animation-delay: 0.25s; }
+.soundwave-svg.playing .wave-bar:nth-child(7)  { animation-delay: 0.35s; }
+.soundwave-svg.playing .wave-bar:nth-child(8)  { animation-delay: 0.05s; }
+.soundwave-svg.playing .wave-bar:nth-child(9)  { animation-delay: 0.2s;  }
+.soundwave-svg.playing .wave-bar:nth-child(10) { animation-delay: 0.4s;  }
+
+@keyframes soundwavePulse {
+  0%, 100% { transform: scaleY(0.5); opacity: 0.6; }
+  50%       { transform: scaleY(1);   opacity: 1; }
+}
+
+/* ── Loading State ── */
+.player-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.player-loading-spinner {
+  flex-shrink: 0;
+}
+
+.spinner-ring {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border);
+  border-top-color: var(--soft-sage);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Error State ── */
+.player-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--warm-brown);
+}
+
+.player-error-msg {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.player-error-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+}
+
+.player-retry-btn {
+  margin-top: 8px;
+}
+
+/* ── Player Controls ── */
+.player-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Audio Progress Bar ── */
+.player-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player-progress-track {
+  position: relative;
+  height: 6px;
+  background: var(--cream-deep);
+  border-radius: 3px;
+  cursor: pointer;
+  overflow: visible;
+  touch-action: none;
+}
+
+.player-progress-track:focus {
+  outline: 2px solid var(--soft-sage);
+  outline-offset: 4px;
+}
+
+.player-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--soft-sage), var(--warm-brown));
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.15s linear;
+  pointer-events: none;
+}
+
+.player-progress-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 16px;
+  height: 16px;
+  background: var(--dark-brown);
+  border: 2px solid var(--bg-card);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px var(--shadow-color);
+  pointer-events: none;
+  transition: left 0.15s linear, transform 0.2s var(--ease-smooth);
+}
+
+.player-progress-track:hover .player-progress-thumb,
+.player-progress-track:focus .player-progress-thumb {
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+/* Time row */
+.player-time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 0 2px;
+}
+
+.player-time-current,
+.player-time-total {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.player-status-text {
+  font-size: 0.72rem;
+  color: var(--warm-brown);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ── Player Buttons ── */
+.player-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.player-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.25s var(--ease-smooth);
+  flex-shrink: 0;
+}
+
+.player-btn:focus-visible {
+  outline: 2px solid var(--soft-sage);
+  outline-offset: 3px;
+}
+
+/* Tombol utama: Play/Pause */
+.player-btn-primary {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--dark-brown);
+  color: var(--cream);
+  box-shadow: 0 4px 20px rgba(92, 74, 50, 0.35);
+}
+
+.player-btn-primary:hover {
+  transform: scale(1.07);
+  box-shadow: 0 8px 28px rgba(92, 74, 50, 0.45);
+}
+
+.player-btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* Tombol sekunder: Rewind / Forward */
+.player-btn-secondary {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border);
+  flex-direction: column;
+  gap: 0;
+}
+
+.player-btn-secondary:hover {
+  background: var(--cream-deep);
+  color: var(--text-primary);
+  border-color: var(--warm-brown);
+  transform: scale(1.05);
+}
+
+.player-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.player-btn-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  margin-top: -2px;
+  color: currentColor;
+}
+
+/* ── Live Reflection ── */
+.live-reflection-wrap {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0 8px;
+}
+
+.live-reflection-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  font-style: italic;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1.6;
+  margin: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* Animasi fade untuk transisi kalimat refleksi */
+.reflection-fade-out {
+  opacity: 0 !important;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease !important;
+}
+
+.reflection-fade-in {
+  animation: reflectionIn 0.7s var(--ease-smooth) forwards;
+}
+
+@keyframes reflectionIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Session Progress ── */
+.session-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.session-progress-meta {
+  margin-bottom: 0;
+}
+
+.session-bar-fill {
+  width: 0%;
+  transition: width 0.5s var(--ease-smooth);
+}
+
+.session-progress-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 0;
+}
+
+/* ── Session Complete Card ── */
+.kontemplasi-complete-card {
+  border: 1.5px solid var(--soft-sage);
+  background: linear-gradient(135deg, rgba(168,181,160,0.06), var(--bg-card));
+  opacity: 0;
+  transform: translateY(16px);
+  transition: none;
+}
+
+.kontemplasi-complete-card.session-complete-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth);
+}
+
+.closing-body p {
+  margin-bottom: 0.7rem;
+}
+
+.closing-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Closing Actions ── */
+.kontemplasi-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0 48px;
+}
+
+/* ── Utility ── */
+.hidden {
+  display: none !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .kontemplasi-header {
+    padding-top: 32px;
+  }
+
+  .player-cover {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .player-cover-meta {
+    align-items: center;
+  }
+
+  .player-btn-primary {
+    width: 58px;
+    height: 58px;
+  }
+
+  .player-btn-secondary {
+    width: 44px;
+    height: 44px;
+  }
+
+  .live-reflection-text {
+    font-size: 1.1rem;
+  }
+
+  .kontemplasi-actions {
+    padding-bottom: 32px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}

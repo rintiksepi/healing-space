@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontemplasi — Mind Upgrader Audio Therapy | Ruang Hening by Rintik Sepi</title>
+  <meta name="description" content="Sesi kontemplasi mendalam dengan audio therapy. Beri ruang untuk dirimu sendiri, hadir sepenuhnya, dan lepaskan beban pikiran perlahan.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-locked">
+
+  <!-- ============================================================
+       ACCESS GATE — Layar kode akses
+       ============================================================ -->
+  <div id="access-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <div class="gate-logo">Rintik Sepi</div>
+      <div class="gate-icon" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h1 id="gate-title" class="gate-title">Ruang Hening</h1>
+      <p class="gate-subtitle">Masukkan kode akses untuk melanjutkan sesi kontemplasi.</p>
+
+      <div class="gate-form">
+        <div class="gate-input-wrap">
+          <input
+            type="password"
+            id="access-code-input"
+            class="gate-input"
+            placeholder="Kode akses..."
+            maxlength="20"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Kode akses"
+          >
+          <button class="gate-show-btn" id="btn-show-code" aria-label="Tampilkan kode" onclick="toggleCodeVisibility()">
+            <svg id="icon-eye" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="icon-eye-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+        <p class="gate-error hidden" id="gate-error" role="alert">Kode tidak valid. Silakan coba lagi.</p>
+        <button class="btn-primary gate-submit" id="btn-gate-submit" onclick="submitAccessCode()">
+          Masuk ke Ruang Hening
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <p class="gate-note">Kode akses dikirim bersamaan dengan produk pembelian.</p>
+    </div>
+  </div>
+
+  <!-- Theme Toggle -->
+  <button id="theme-toggle" aria-label="Ganti Mode Tampilan">🌙</button>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Navigasi Utama">
+    <span class="logo">Rintik Sepi</span>
+    <span class="navbar-page-label">Kontemplasi</span>
+  </nav>
+
+  <!-- MAIN -->
+  <main id="kontemplasi-main" role="main">
+    <div class="container">
+
+      <!-- HEADER -->
+      <header class="kontemplasi-header fade-in-up" aria-labelledby="kontemplasi-title">
+        <p class="results-eyebrow">Ruang Hening</p>
+        <h1 id="kontemplasi-title" class="results-title">Kontemplasi</h1>
+        <p class="kontemplasi-subtitle">
+          Tidak perlu menyelesaikan semua pikiranmu hari ini.<br>
+          Cukup beri mereka ruang untuk lewat.
+        </p>
+      </header>
+
+      <!-- REFLECTION CARD -->
+      <section class="results-card fade-in-up delay-1" id="reflection-card">
+        <div class="card-section-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Sesi Refleksi
+        </div>
+        <h2 class="card-title">Mind Upgrader Audio Therapy</h2>
+        <div class="card-body">
+          <p>Selama beberapa menit ke depan, cukup hadir untuk dirimu sendiri.</p>
+          <p>Tidak ada target yang harus dicapai. Tidak ada emosi yang harus dipaksa hilang.</p>
+          <p>Biarkan audio ini menemanimu perlahan.</p>
+        </div>
+      </section>
+
+      <!-- AUDIO PLAYER CARD -->
+      <section class="results-card fade-in-up delay-2" id="audio-player-card">
+        <div class="card-section-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          Audio Sesi
+        </div>
+
+        <!-- Cover Visual -->
+        <div class="player-cover" aria-hidden="true">
+          <div class="player-cover-visual" id="player-cover-visual">
+            <svg class="soundwave-svg" id="soundwave-svg" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect class="wave-bar" x="5"  y="20" width="6" height="20" rx="3"/>
+              <rect class="wave-bar" x="16" y="12" width="6" height="36" rx="3"/>
+              <rect class="wave-bar" x="27" y="6"  width="6" height="48" rx="3"/>
+              <rect class="wave-bar" x="38" y="14" width="6" height="32" rx="3"/>
+              <rect class="wave-bar" x="49" y="4"  width="6" height="52" rx="3"/>
+              <rect class="wave-bar" x="60" y="10" width="6" height="40" rx="3"/>
+              <rect class="wave-bar" x="71" y="18" width="6" height="24" rx="3"/>
+              <rect class="wave-bar" x="82" y="8"  width="6" height="44" rx="3"/>
+              <rect class="wave-bar" x="93" y="16" width="6" height="28" rx="3"/>
+              <rect class="wave-bar" x="104" y="22" width="6" height="16" rx="3"/>
+            </svg>
+          </div>
+          <div class="player-cover-meta">
+            <span class="player-track-title">Mind Upgrader Audio Therapy</span>
+            <span class="player-track-artist">Ruang Hening &middot; Rintik Sepi</span>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div class="player-loading" id="player-loading" role="status" aria-live="polite">
+          <div class="spinner-ring"></div>
+          <span>Memuat audio sesi...</span>
+        </div>
+
+        <!-- Error -->
+        <div class="player-error hidden" id="player-error" role="alert">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p class="player-error-msg">Audio tidak dapat dimuat saat ini.</p>
+          <p class="player-error-sub">Pastikan koneksimu stabil, lalu coba lagi.</p>
+          <button class="btn-primary" id="btn-retry" onclick="retryLoad()">Coba Lagi</button>
+        </div>
+
+        <!-- Controls -->
+        <div class="player-controls hidden" id="player-controls">
+
+          <!-- Progress -->
+          <div class="player-progress-wrap">
+            <div class="player-progress-track" id="player-progress-track"
+                 role="slider" aria-label="Posisi audio"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="player-progress-fill" id="player-progress-fill"></div>
+              <div class="player-progress-thumb" id="player-progress-thumb"></div>
+            </div>
+            <div class="player-time-row">
+              <span class="player-time-current" id="time-current">0:00</span>
+              <span class="player-status-text" id="player-status">Siap dimulai</span>
+              <span class="player-time-total" id="time-total">--:--</span>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="player-buttons" role="group" aria-label="Kontrol pemutar audio">
+
+            <button class="player-btn player-btn-secondary" id="btn-rewind"
+                    aria-label="Mundur 10 detik" onclick="seekRelative(-10)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/>
+              </svg>
+              <span class="player-btn-label">10</span>
+            </button>
+
+            <button class="player-btn player-btn-primary" id="btn-play-pause"
+                    aria-label="Putar audio" aria-pressed="false" onclick="togglePlayPause()">
+              <svg id="icon-play" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <svg id="icon-pause" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="hidden">
+                <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+              </svg>
+            </button>
+
+            <button class="player-btn player-btn-secondary" id="btn-forward"
+                    aria-label="Maju 10 detik" onclick="seekRelative(10)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.49-3.51"/>
+              </svg>
+              <span class="player-btn-label">10</span>
+            </button>
+
+          </div>
+        </div><!-- /player-controls -->
+
+      </section><!-- /audio-player-card -->
+
+      <!-- LIVE REFLECTION -->
+      <section class="results-card fade-in-up delay-3" id="live-reflection-card">
+        <div class="card-section-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Refleksi Saat Ini
+        </div>
+        <div class="live-reflection-wrap" id="live-reflection-container" aria-live="polite" aria-atomic="true">
+          <p class="live-reflection-text" id="live-reflection-text">Tarik napas perlahan.</p>
+        </div>
+      </section>
+
+      <!-- SESSION PROGRESS -->
+      <section class="results-card fade-in-up delay-4" id="session-progress-card">
+        <div class="card-section-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Progres Sesi
+        </div>
+        <div class="session-progress-wrap">
+          <div class="progress-meta">
+            <span class="progress-label">Durasi Sesi</span>
+            <span class="progress-count" id="session-progress-pct">0%</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill session-bar-fill" id="session-bar-fill"></div>
+          </div>
+          <p class="session-progress-hint">Progress mengikuti posisi audio secara real-time.</p>
+        </div>
+      </section>
+
+      <!-- SESSION COMPLETE -->
+      <section class="results-card kontemplasi-complete-card hidden" id="session-complete-card">
+        <div class="card-section-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          Sesi Selesai
+        </div>
+        <h2 class="card-title">Hari ini kamu sudah hadir untuk dirimu sendiri.</h2>
+        <div class="card-body closing-body">
+          <p>Tidak semua luka harus selesai hari ini.</p>
+          <p>Kadang yang paling kita butuhkan hanyalah berhenti sebentar.</p>
+          <p>Mendengarkan diri sendiri.</p>
+          <p>Lalu melanjutkan hidup dengan langkah yang sedikit lebih ringan.</p>
+        </div>
+      </section>
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="disclaimer-footer" role="contentinfo">
+    <p>Sesi ini bersifat pribadi. Audio hanya ada di memori browser selama sesi berlangsung.</p>
+    <p>Ruang Hening bukan pengganti dukungan profesional.</p>
+  </footer>
+
+  <script src="js/kontemplasi.js"></script>
+
+</body>
+</html>
